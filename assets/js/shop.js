@@ -37,9 +37,9 @@ const feedbackTimers = new WeakMap();
 const cart = readCart();
 let activeCategory = categories[0];
 let search = '';
-let toastTimer;
 let activePage;
 let cartAnimation;
+let cartFlight;
 
 function readCart() {
   try {
@@ -153,6 +153,7 @@ function showPage(moveFocus = false) {
   const hash = window.location.hash.slice(1);
   const page = Object.hasOwn(pageTitles, hash) ? hash : 'home';
   if (page === activePage) return;
+  cartFlight?.cancel();
   main.querySelectorAll('[data-page]').forEach(section => { section.hidden = section.id !== page; });
   document.querySelectorAll('.main-nav a').forEach(link => {
     if (link.hash === '#' + page) link.setAttribute('aria-current', 'page');
@@ -234,34 +235,73 @@ function showProduct(id) {
   const add = detail.querySelector('[data-add]');
   add.dataset.add = id;
   add.setAttribute('aria-label', 'Add ' + product.name + ' to cart');
+  byId('detail-add-status').textContent = '';
   productDialog.showModal();
 }
 
-function showAddedFeedback(button) {
+function showCartFeedback(button, label, message) {
   clearTimeout(feedbackTimers.get(button));
-  button.dataset.added = '';
-  button.textContent = '✓ Added';
+  button.toggleAttribute('data-added', label === '✓ Added');
+  button.textContent = label;
+  byId(productDialog.contains(button) ? 'detail-add-status' : 'cart-add-status').textContent = message;
   feedbackTimers.set(button, setTimeout(() => {
     delete button.dataset.added;
     button.textContent = 'Add to cart';
-  }, 1250));
-
-  cartAnimation?.cancel();
-  if (!reducedMotion.matches) {
-    cartAnimation = byId('cart-count').animate(
-      [{ scale: '1' }, { scale: '1.23', offset: .42 }, { scale: '1' }],
-      { duration: 310, easing: 'ease-out' },
-    );
-  }
+  }, 1500));
 }
 
-function notify(message) {
-  const toast = byId('toast');
-  const dialog = document.querySelector('dialog[open]');
-  (dialog || document.body).append(toast);
-  clearTimeout(toastTimer);
-  toast.textContent = message;
-  toastTimer = setTimeout(() => { toast.textContent = ''; }, 2900);
+function animateToCart(button, product) {
+  if (reducedMotion.matches) return;
+  cartFlight?.cancel();
+
+  if (productDialog.open) {
+    cartFlight = button.animate([{ scale: '1' }, { scale: '1.06', offset: .4 }, { scale: '1' }], {
+      duration: 420, easing: 'ease-out',
+    });
+    return;
+  }
+
+  const cartButton = byId('open-cart');
+  const cartBounds = cartButton.getBoundingClientRect();
+  let target = cartButton;
+  if (cartBounds.top < 0 || cartBounds.bottom > window.innerHeight) {
+    target = document.createElement('span');
+    target.className = 'cart-flight-target';
+    target.setAttribute('aria-hidden', 'true');
+    target.append(cartButton.querySelector('svg').cloneNode(true));
+    document.body.append(target);
+  }
+
+  const start = button.getBoundingClientRect();
+  const end = target.getBoundingClientRect();
+  const x = end.left + end.width / 2 - (start.left + start.width / 2);
+  const y = end.top + end.height / 2 - (start.top + start.height / 2);
+  const image = document.createElement('img');
+  image.className = 'cart-flight-image';
+  image.style.left = start.left + start.width / 2 + 'px';
+  image.style.top = start.top + start.height / 2 + 'px';
+  setPhoto(image, product, '');
+  document.body.append(image);
+
+  const flight = image.animate([
+    { transform: 'translate(0, 0) scale(.85)', opacity: 1 },
+    { transform: 'translate(' + x * .5 + 'px, ' + (y * .5 - 22) + 'px)', opacity: 1, offset: .56 },
+    { transform: 'translate(' + x + 'px, ' + y + 'px) scale(.25)', opacity: 0 },
+  ], { duration: 900, easing: 'cubic-bezier(.33,.08,.4,1)' });
+  cartFlight = flight;
+  const cleanup = () => {
+    image.remove();
+    if (target !== cartButton) target.remove();
+  };
+  flight.oncancel = cleanup;
+  flight.onfinish = () => {
+    cleanup();
+    cartAnimation?.cancel();
+    cartAnimation = byId('cart-count').animate(
+      [{ scale: '1' }, { scale: '1.22', offset: .4 }, { scale: '1' }],
+      { duration: 340, easing: 'ease-out' },
+    );
+  };
 }
 
 categories.forEach(category => {
@@ -280,13 +320,14 @@ document.addEventListener('click', event => {
   if (!button) return;
   const { add, detail, change, product, social } = button.dataset;
   if (add) {
+    const bag = productById.get(add);
     if (cart.get(add) === 99) {
-      notify('The cart limit is 99 per bag.');
+      showCartFeedback(button, 'Limit reached', 'The cart limit is 99 per bag.');
       return;
     }
     updateCart(add, 1);
-    showAddedFeedback(button);
-    notify(productById.get(add).name + ' added to your cart.');
+    showCartFeedback(button, '✓ Added', bag.name + ' added to your cart. Quantity: ' + cart.get(add) + '.');
+    animateToCart(button, bag);
   }
   if (detail) showProduct(detail);
   if (change) {
