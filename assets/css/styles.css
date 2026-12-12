@@ -344,7 +344,9 @@ textarea { resize: vertical; }
 .site-footer :focus-visible { outline-color: var(--white); }
 .socials { display: flex; align-items: center; gap: 4px; }
 .site-footer .socials { justify-self: end; }
-.socials button { width: 44px; height: 44px; border: 0; border-radius: 5px; padding: 0; background: transparent; color: inherit; font: 700 17px var(--body); }
+.icon-definitions { position: absolute; }
+.socials button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 5px; padding: 0; background: transparent; color: inherit; }
+.socials svg { display: block; width: 17px; height: 17px; fill: currentColor; }
 .socials button:hover { background: #8883; }
 
 .panel { position: relative; width: min(530px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: clamp(16px, 4vw, 27px); border: 1px solid var(--border); border-radius: 12px; color: var(--text); box-shadow: var(--shadow-lift); }
