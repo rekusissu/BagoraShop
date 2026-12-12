@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore Bagora's collection of stylish, practical bags.">
+  <title>Bagora | Find Your Perfect Bag</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/shop.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header frame">
+    <a class="brand" href="#home">
+      <img src="assets/images/bagora-logo.png" width="36" height="36" alt="">
+      <span>BAGORA</span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#products">Products</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" id="open-search" type="button" aria-label="Search bags" aria-haspopup="dialog" aria-controls="search-dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      </button>
+      <button class="icon-button" id="open-cart" type="button" aria-label="Open cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h3l2.4 11h11.2L22 7H5.7"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+        <span class="cart-count" id="cart-count" hidden>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="frame" tabindex="-1">
+    <div id="home" data-page>
+      <section class="hero" aria-labelledby="home-title">
+        <div class="hero-copy">
+          <h1 id="home-title">Find your<br>perfect bag</h1>
+          <p>Style, comfort, and quality in one place.</p>
+          <a class="button" href="#products">Shop now <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-media">
+          <img class="hero-image" src="assets/images/products/crossbody-bag.jpeg" alt="Pink crossbody bag with a front buckle" fetchpriority="high">
+        </div>
+      </section>
+
+      <section class="featured" aria-labelledby="featured-title" data-reveal>
+        <h2 id="featured-title">Featured Products</h2>
+        <div class="product-grid featured-grid" id="featured-grid"></div>
+      </section>
+
+      <p class="offer">Special offer <span aria-hidden="true">•</span> Get 10% off your first order</p>
+    </div>
+
+    <div id="products" data-page hidden>
+      <header class="page-banner">
+        <h1>Our Bags</h1>
+        <p>Explore our collection of stylish and high-quality bags.</p>
+      </header>
+      <div class="search-summary" id="search-summary" hidden>
+        <div>
+          <h2 id="search-label" tabindex="-1"></h2>
+          <p id="search-count"></p>
+        </div>
+        <button class="clear-search" id="clear-search" type="button">Clear search</button>
+      </div>
+      <div class="catalog">
+        <aside class="categories" aria-labelledby="category-title">
+          <h2 id="category-title">Categories</h2>
+          <div class="category-list" id="categories"></div>
+        </aside>
+        <section aria-label="Product results">
+          <p class="sr-only" id="catalog-status" role="status"></p>
+          <div class="product-grid" id="catalog-grid"></div>
+          <p class="empty-results" id="empty-results" hidden>No bags match your search.</p>
+        </section>
+      </div>
+    </div>
+
+    <div id="about" class="about" data-page hidden>
+      <div class="collection-photo" aria-label="Bagora bag collection" role="img">
+        <img src="assets/images/products/quilted-bag.jpeg" alt="">
+        <img src="assets/images/products/backpack.jpeg" alt="">
+        <img src="assets/images/products/tote-bag.jpeg" alt="">
+      </div>
+      <section class="about-copy">
+        <h1>About Our Store</h1>
+        <div>
+          <p>Bagora is your go-to online shop for trendy, high-quality bags. We believe every bag is more than just an accessory. It is part of your everyday style.</p>
+          <p>Our goal is to offer stylish and useful bags for different needs and occasions. Thank you for being part of our journey!</p>
+        </div>
+        <button class="button" type="button" id="learn-more" aria-expanded="false" aria-controls="mission">Learn more <span aria-hidden="true">→</span></button>
+        <div id="mission" hidden>
+          <h2>Our Mission</h2>
+          <p>We offer fashionable, durable, and affordable bags with a convenient shopping experience and excellent customer service.</p>
+          <h2>Our Vision</h2>
+          <p>We aim to become a trusted bag brand known for quality, affordability, fashionable designs, and customer satisfaction.</p>
+        </div>
+      </section>
+    </div>
+
+    <div id="contact" class="contact" data-page hidden>
+      <section class="contact-copy">
+        <h1>Get in Touch</h1>
+        <p>Have questions? We'd love to hear from you!</p>
+        <address>
+          <a href="mailto:support@bagora.com"><span aria-hidden="true">✉</span> support@bagora.com</a>
+          <a href="tel:+639123456789"><span aria-hidden="true">☎</span> +63 912 345 6789</a>
+          <span><span aria-hidden="true">⌖</span> 123 Fashion St., Manila, PH</span>
+        </address>
+        <div class="socials" aria-label="Social channels">
+          <button type="button" data-social="Facebook" aria-label="Facebook">f</button>
+          <button type="button" data-social="Instagram" aria-label="Instagram">◎</button>
+          <button type="button" data-social="TikTok" aria-label="TikTok">♪</button>
+        </div>
+      </section>
+      <form class="contact-form" id="contact-form">
+        <div class="form-field">
+          <label for="contact-name">Name</label>
+          <input id="contact-name" name="name" autocomplete="name" required>
+        </div>
+        <div class="form-field">
+          <label for="contact-email">Email</label>
+          <input id="contact-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="form-field">
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" name="message" rows="5" required></textarea>
+        </div>
+        <button type="submit" class="button">Send message</button>
+        <p id="contact-status" role="status" hidden>Continue in your email app to send your message.</p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer frame">
+    <a class="brand" href="#home">
+      <img src="assets/images/bagora-logo.png" width="24" height="24" alt="">
+      <span>BAGORA</span>
+    </a>
+    <a class="footer-support" href="mailto:support@bagora.com">support@bagora.com</a>
+    <div class="socials" aria-label="Social channels">
+      <button type="button" data-social="Facebook" aria-label="Facebook">f</button>
+      <button type="button" data-social="Instagram" aria-label="Instagram">◎</button>
+      <button type="button" data-social="TikTok" aria-label="TikTok">♪</button>
+    </div>
+  </footer>
+
+  <dialog class="panel search-panel" id="search-dialog" aria-labelledby="search-title">
+    <form class="dialog-close" method="dialog"><button class="icon-button" aria-label="Close search">×</button></form>
+    <h2 id="search-title">Search Bags</h2>
+    <form class="search-form" id="search-form" role="search">
+      <div class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <label class="sr-only" for="search-input">Search bags</label>
+        <input id="search-input" type="text" role="combobox" inputmode="search" enterkeyhint="search" autocomplete="off"
+          aria-autocomplete="list" aria-controls="search-suggestions" aria-expanded="false"
+          placeholder="Try “tote bag” or “pink”" autofocus>
+      </div>
+      <p class="search-status" id="search-status" role="status"></p>
+      <ul class="search-suggestions" id="search-suggestions" role="listbox" aria-label="Suggested bags" hidden></ul>
+      <button class="button search-submit" id="search-submit" type="submit">View all bags <span aria-hidden="true">→</span></button>
+    </form>
+  </dialog>
+
+  <dialog class="panel cart-panel" id="cart-dialog" aria-labelledby="cart-title">
+    <form class="dialog-close" method="dialog"><button class="icon-button" aria-label="Close cart">×</button></form>
+    <h2 id="cart-title">Your Cart</h2>
+    <p id="cart-status" class="sr-only" role="status"></p>
+    <p id="cart-empty">Your cart is empty.</p>
+    <ul id="cart-items" class="cart-items"></ul>
+    <div class="cart-summary" id="cart-summary" hidden>
+      <div><strong>Subtotal</strong><strong id="cart-total"></strong></div>
+      <a class="button" id="order-link" href="mailto:support@bagora.com">Email order inquiry</a>
+    </div>
+  </dialog>
+
+  <dialog class="panel detail-panel" id="product-dialog" aria-labelledby="product-title">
+    <form class="dialog-close" method="dialog"><button class="icon-button" aria-label="Close product details">×</button></form>
+    <div id="product-detail"></div>
+  </dialog>
+
+  <dialog class="panel" id="social-dialog" aria-labelledby="social-title">
+    <form class="dialog-close" method="dialog"><button class="icon-button" aria-label="Close social information">×</button></form>
+    <h2 id="social-title"></h2>
+    <p>For updates from Bagora, get in touch at <a href="mailto:support@bagora.com">support@bagora.com</a>.</p>
+  </dialog>
+
+  <p class="toast" id="toast" role="status"></p>
+
+  <template id="product-card">
+    <article class="product-card">
+      <button class="product-preview" type="button" data-detail><img width="450" height="300" alt=""></button>
+      <h3><button class="product-name" type="button" data-detail></button></h3>
+      <p class="product-price"></p>
+      <button class="button add-button" type="button" data-add>Add to cart</button>
+    </article>
+  </template>
+</body>
+</html>
