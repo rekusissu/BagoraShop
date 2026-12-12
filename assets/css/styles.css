@@ -342,11 +342,11 @@ textarea { resize: vertical; }
 .footer-support { padding: 12px 0; font-size: 14px; text-underline-offset: 3px; }
 .footer-support:hover { text-decoration-thickness: 2px; }
 .site-footer :focus-visible { outline-color: var(--white); }
-.socials { display: flex; align-items: center; gap: 4px; }
+.socials { display: grid; grid-template-columns: repeat(3, 44px); justify-content: start; align-items: center; gap: 8px; }
 .site-footer .socials { justify-self: end; }
-.icon-definitions { position: absolute; }
 .socials button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 5px; padding: 0; background: transparent; color: inherit; }
-.socials svg { display: block; width: 17px; height: 17px; fill: currentColor; }
+.socials img { width: 18px; height: 18px; }
+.site-footer .socials img { filter: invert(1); }
 .socials button:hover { background: #8883; }
 
 .panel { position: relative; width: min(530px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: clamp(16px, 4vw, 27px); border: 1px solid var(--border); border-radius: 12px; color: var(--text); box-shadow: var(--shadow-lift); }
@@ -497,7 +497,6 @@ textarea { resize: vertical; }
   }
   .footer-identity { display: grid; justify-items: start; gap: 2px; min-width: 0; }
   .footer-support { padding: 4px 0; font-size: .875rem; overflow-wrap: anywhere; }
-  .site-footer .socials { flex-wrap: wrap; justify-content: end; }
 }
 
 @container mobile-footer (width < 19.75rem) {
