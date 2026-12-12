@@ -26,7 +26,8 @@ const pageTitles = {
 
 const byId = id => document.getElementById(id);
 const main = byId('main');
-const header = document.querySelector('.site-header');
+const actionSlot = document.querySelector('.header-action-slot');
+const headerActions = actionSlot.querySelector('.header-actions');
 const searchDialog = byId('search-dialog');
 const searchInput = byId('search-input');
 const suggestions = byId('search-suggestions');
@@ -434,12 +435,12 @@ renderCatalog();
 renderCart();
 showPage();
 
-const syncHeaderHeight = () => {
-  document.documentElement.style.setProperty('--header-height', header.offsetHeight + 'px');
+const syncHeaderActions = () => {
+  headerActions.classList.toggle('is-floating', actionSlot.getBoundingClientRect().top <= 8);
 };
-syncHeaderHeight();
-if ('ResizeObserver' in window) new ResizeObserver(syncHeaderHeight).observe(header);
-else window.addEventListener('resize', syncHeaderHeight);
+syncHeaderActions();
+window.addEventListener('scroll', syncHeaderActions, { passive: true });
+window.addEventListener('resize', syncHeaderActions);
 
 if ('IntersectionObserver' in window) {
   const reveal = new IntersectionObserver(entries => {
