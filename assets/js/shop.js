@@ -26,6 +26,7 @@ const pageTitles = {
 
 const byId = id => document.getElementById(id);
 const main = byId('main');
+const header = document.querySelector('.site-header');
 const searchDialog = byId('search-dialog');
 const searchInput = byId('search-input');
 const suggestions = byId('search-suggestions');
@@ -432,6 +433,13 @@ renderCards(byId('featured-grid'), featured);
 renderCatalog();
 renderCart();
 showPage();
+
+const syncHeaderHeight = () => {
+  document.documentElement.style.setProperty('--header-height', header.offsetHeight + 'px');
+};
+syncHeaderHeight();
+if ('ResizeObserver' in window) new ResizeObserver(syncHeaderHeight).observe(header);
+else window.addEventListener('resize', syncHeaderHeight);
 
 if ('IntersectionObserver' in window) {
   const reveal = new IntersectionObserver(entries => {
